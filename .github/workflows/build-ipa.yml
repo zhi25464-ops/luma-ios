@@ -66,12 +66,13 @@ jobs:
       - name: Package into IPA
         run: |
           set -euo pipefail
-          APP_PATH="$(find build/DerivedData/Build/Products 
-          -type d -name 'Luma.app' | head -1)"
+          APP_PATH="$(find build/DerivedData/Build/Products -type d -name 'Luma.app' | head -1)"
           if [ -z "$APP_PATH" ]; then
             echo "::error::Luma.app not found after build"
             exit 1
           fi
+          echo "All built .app bundles:"
+          find build/DerivedData/Build/Products -type d -name '*.app'
           echo "App bundle: $APP_PATH"
           VERSION="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$APP_PATH/Info.plist")"
           mkdir -p ipa/Payload
